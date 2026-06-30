@@ -26,23 +26,6 @@
     "validate": "npm run build:fast",
     "ci:quality": "npm run lint:report && npm run validate"
   },
-  "devDependencies": {
-    "@eslint/js": "^9.39.2",
-    "eslint": "^9.39.2",
-    "fast-glob": "^3.3.3",
-    "globals": "^17.0.0",
-    "gulp": "^5.0.1",
-    "postcss-pxtorem": "^6.1.0",
-    "posthtml": "^0.16.7",
-    "prettier": "^3.7.4",
-    "stylelint": "^16.26.1",
-    "stylelint-config-standard": "^39.0.1",
-    "stylelint-config-standard-scss": "^16.0.0",
-    "stylelint-order": "^8.1.1",
-    "svgo": "^4.0.0",
-    "through2": "^4.0.2",
-    "ttf2woff2": "^8.0.0"
-  },
   "pnpm": {
     "onlyBuiltDependencies": [
       "@parcel/watcher",
@@ -51,16 +34,17 @@
       "ttf2woff2"
     ]
   },
-  "exports": {
-    ".": "./gulp/public/index.js",
-    "./public": "./gulp/public/index.js"
-  },
-  "dependencies": {
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
     "autoprefixer": "^10.4.23",
     "browser-sync": "^3.0.4",
     "cssnano": "^7.1.2",
     "del": "^8.0.1",
+    "eslint": "^9.39.2",
     "esbuild": "^0.27.2",
+    "fast-glob": "^3.3.3",
+    "globals": "^17.0.0",
+    "gulp": "^5.0.1",
     "gulp-file-include": "^2.3.0",
     "gulp-if": "^3.0.0",
     "gulp-plumber": "^1.2.1",
@@ -74,18 +58,21 @@
     "html-minifier-terser": "^7.2.0",
     "png-to-ico": "^3.0.1",
     "postcss": "^8.5.6",
+    "postcss-pxtorem": "^6.1.0",
     "posthtml-expressions": "^1.11.4",
+    "posthtml": "^0.16.7",
+    "prettier": "^3.7.4",
     "sass": "^1.97.2",
     "sharp": "^0.34.5",
     "sitemap": "^8.0.0",
-    "swiper": "^12.1.4"
+    "stylelint": "^16.26.1",
+    "stylelint-config-standard": "^39.0.1",
+    "stylelint-config-standard-scss": "^16.0.0",
+    "stylelint-order": "^8.1.1",
+    "svgo": "^4.0.0",
+    "through2": "^4.0.2",
+    "ttf2woff2": "^8.0.0"
   },
-  "files": [
-    "gulp/",
-    "config/",
-    "README.md",
-    "LICENSE"
-  ],
   "keywords": [
     "fortiguard",
     "cybersecurity",
@@ -107,11 +94,5 @@
     "last 2 iOS versions",
     "not dead",
     "not op_mini all"
-  ],
-  "peerDependencies": {
-    "gulp": "^5.0.1"
-  },
-  "publishConfig": {
-    "access": "public"
-  }
+  ]
 }

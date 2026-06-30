@@ -18,6 +18,7 @@ export default class HeaderCurrentPage {
     this.document = root?.ownerDocument ?? document
     this.window = this.document?.defaultView ?? window
     this.header = null
+    this.headerHeight = 0
     this.links = []
     this.sectionEntries = []
     this.isInitialized = false
@@ -34,6 +35,7 @@ export default class HeaderCurrentPage {
 
     this.header = this.root.querySelector(SELECTORS.header.root)
     if (!this.header) return
+    this.updateHeaderHeight()
 
     this.links = Array.from(this.header.querySelectorAll(SELECTORS.header.navLink))
     if (this.links.length === 0) return
@@ -59,6 +61,7 @@ export default class HeaderCurrentPage {
     this.window.removeEventListener('resize', this.onResize)
     this.clearActive()
     this.header = null
+    this.headerHeight = 0
     this.links = []
     this.sectionEntries = []
     this.lockedUntil = 0
@@ -112,6 +115,7 @@ export default class HeaderCurrentPage {
   }
 
   onResize() {
+    this.updateHeaderHeight()
     this.sync()
   }
 
@@ -195,8 +199,11 @@ export default class HeaderCurrentPage {
   }
 
   getActivationLinePx() {
-    const headerHeight = this.header?.getBoundingClientRect().height ?? 0
-    return Math.max(headerHeight, this.window.innerHeight * ACTIVATION_LINE_RATIO)
+    return Math.max(this.headerHeight, this.window.innerHeight * ACTIVATION_LINE_RATIO)
+  }
+
+  updateHeaderHeight() {
+    this.headerHeight = Math.round(this.header?.getBoundingClientRect().height ?? 0)
   }
 
   isScrolledToBottom() {

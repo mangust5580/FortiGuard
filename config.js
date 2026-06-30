@@ -31,7 +31,7 @@ export default {
         match: 'hero/hero-dashboard@2x.png',
         responsive: {
           enabled: true,
-          widths: [480, 768, 1280],
+          widths: [480, 768, 960, 1280],
           keepOriginal: true,
           minSourceWidth: 640,
         },

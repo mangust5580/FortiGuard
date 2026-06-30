@@ -28,7 +28,9 @@ export default class Scrollspy {
     this.isInitialized = false
     this.instances = []
     this.observer = null
+    this.headerOffsetPx = 0
     this.onHashChange = this.onHashChange.bind(this)
+    this.onResize = this.onResize.bind(this)
   }
 
   init() {
@@ -66,21 +68,14 @@ export default class Scrollspy {
 
     if (this.instances.length === 0) return
 
-    const headerOffsetPx = this.getHeaderOffsetPx()
-    this.observer = new this.window.IntersectionObserver(changes => this.onIntersect(changes), {
-      root: null,
-      rootMargin: `-${headerOffsetPx}px 0px -${ACTIVE_ZONE_BOTTOM_MARGIN_PERCENT}% 0px`,
-      threshold: 0,
-    })
-
-    this.instances.forEach(instance => {
-      instance.entries.forEach(entry => this.observer.observe(entry.section))
-    })
+    this.headerOffsetPx = this.measureHeaderOffsetPx()
+    this.createObserver()
 
     // Reflect an incoming hash (deep link) before the observer settles.
     this.syncFromHash()
     this.syncInitialState()
     this.window.addEventListener('hashchange', this.onHashChange)
+    this.window.addEventListener('resize', this.onResize)
 
     this.isInitialized = true
   }
@@ -96,8 +91,24 @@ export default class Scrollspy {
     })
 
     this.window.removeEventListener('hashchange', this.onHashChange)
+    this.window.removeEventListener('resize', this.onResize)
     this.instances = []
+    this.headerOffsetPx = 0
     this.isInitialized = false
+  }
+
+  createObserver() {
+    this.observer?.disconnect()
+
+    this.observer = new this.window.IntersectionObserver(changes => this.onIntersect(changes), {
+      root: null,
+      rootMargin: `-${this.headerOffsetPx}px 0px -${ACTIVE_ZONE_BOTTOM_MARGIN_PERCENT}% 0px`,
+      threshold: 0,
+    })
+
+    this.instances.forEach(instance => {
+      instance.entries.forEach(entry => this.observer.observe(entry.section))
+    })
   }
 
   collectEntries(tocRoot) {
@@ -124,10 +135,18 @@ export default class Scrollspy {
     return decodeURIComponent(hash.slice(1))
   }
 
-  getHeaderOffsetPx() {
+  measureHeaderOffsetPx() {
     const header = this.document.querySelector(SELECTORS.header.root)
     if (!header) return 0
     return Math.round(header.getBoundingClientRect().height)
+  }
+
+  onResize() {
+    const nextHeaderOffsetPx = this.measureHeaderOffsetPx()
+    if (nextHeaderOffsetPx === this.headerOffsetPx) return
+
+    this.headerOffsetPx = nextHeaderOffsetPx
+    this.createObserver()
   }
 
   onIntersect(changes) {
@@ -161,10 +180,9 @@ export default class Scrollspy {
   }
 
   getCurrentEntry(instance) {
-    const headerOffsetPx = this.getHeaderOffsetPx()
     const activationBandBottomPx =
       this.window.innerHeight * ((100 - ACTIVE_ZONE_BOTTOM_MARGIN_PERCENT) / 100)
-    const activationLinePx = Math.max(headerOffsetPx, activationBandBottomPx)
+    const activationLinePx = Math.max(this.headerOffsetPx, activationBandBottomPx)
 
     const reachedEntries = instance.entries.filter(entry => {
       const rect = entry.section.getBoundingClientRect()
